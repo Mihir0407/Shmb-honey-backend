@@ -10,7 +10,7 @@ const rateLimit = require("express-rate-limit");
 const authRoutes = require("./routes/auth");
 const orderRoutes = require("./routes/order.routes");
 const paymentRoutes = require("./routes/payment.routes");
-
+const healthRoutes = require("./routes/health.routes");
 
 // Middleware
 const { protect } = require("./middleware/authMiddleware"); // ✅ named import
@@ -82,7 +82,7 @@ app.use("/api/admin", require("./routes/admin.products.routes"));
 app.get("/", (req, res) => {
   res.send("API is running...");
 });
-
+app.use("/api/health", healthRoutes);
 
 /* ===============================
    GLOBAL ERROR HANDLER
